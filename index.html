@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اتاق فرمان جلسات شورا | شبکه یاریگران پیشرفت ایران (شیپا)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Brand Palette - SHIPAA */
+      --brand-jade: #135D38;
+      --brand-jade-hover: #0E492B;
+      --brand-jade-soft: rgba(19, 93, 56, 0.08);
+      --brand-jade-border: rgba(19, 93, 56, 0.18);
+      --brand-sprout: #68A828;
+      --brand-sprout-soft: rgba(104, 168, 40, 0.14);
+
+      /* Light Surface Tokens */
+      --bg-app: #F3F6F4;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAF9;
+      --bg-elevated: #FFFFFF;
+      --border-hairline: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+
+      /* Typography Tokens */
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+
+      /* Semantic Status */
+      --status-rec: #DC2626;
+      --status-rec-soft: rgba(220, 38, 38, 0.1);
+      --status-warn: #D97706;
+      --status-warn-soft: rgba(217, 119, 6, 0.12);
+      --status-danger: #E11D48;
+      --status-danger-soft: rgba(225, 29, 72, 0.12);
+      --status-ok: #16A34A;
+      --status-ok-soft: rgba(22, 163, 74, 0.12);
+
+      /* Elevation & Radius */
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 12px -2px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 12px 28px -6px rgba(19, 93, 56, 0.10), 0 4px 10px -3px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+
+    [data-theme="dark"] {
+      --brand-jade: #229A5E;
+      --brand-jade-hover: #2BB670;
+      --brand-jade-soft: rgba(34, 154, 94, 0.14);
+      --brand-jade-border: rgba(34, 154, 94, 0.28);
+      --brand-sprout: #7EC836;
+      --brand-sprout-soft: rgba(126, 200, 54, 0.16);
+
+      --bg-app: #0A0F0D;
+      --bg-surface: #111916;
+      --bg-subtle: #16201C;
+      --bg-elevated: #1A2621;
+      --border-hairline: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.14);
+
+      --text-primary: #F1F5F3;
+      --text-secondary: #9CAFA6;
+      --text-muted: #5F736A;
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1, "ss01" 1;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* ================= TOP HEADER ================= */
+    .topbar {
+      height: 68px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding-left: 16px;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .logo-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .logo-title strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--brand-jade);
+      letter-spacing: -0.2px;
+    }
+
+    .logo-title span {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .session-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .session-title-input {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      width: 250px;
+      transition: all 0.2s;
+    }
+
+    .session-title-input:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-hairline);
+    }
+
+    .session-title-input:focus {
+      outline: none;
+      background: var(--bg-surface);
+      border-color: var(--brand-jade);
+      box-shadow: 0 0 0 3px var(--brand-jade-soft);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .pill-badge.quorum-ok {
+      background: var(--status-ok-soft);
+      border-color: rgba(22, 163, 74, 0.22);
+      color: var(--status-ok);
+    }
+
+    .pill-badge.quorum-low {
+      background: var(--status-warn-soft);
+      border-color: rgba(217, 119, 6, 0.22);
+      color: var(--status-warn);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--brand-jade);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(19, 93, 56, 0.25);
+    }
+    .btn-primary:hover { background: var(--brand-jade-hover); }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .btn-secondary:hover { background: var(--bg-subtle); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ================= WORKSPACE SHELL ================= */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 60px 1fr 430px;
+      flex: 1;
+      height: calc(100vh - 68px);
+      overflow: hidden;
+    }
+
+    /* Slim Platform Rail (Future Modules Scaffold) */
+    .platform-rail {
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0;
+      gap: 10px;
+    }
+
+    .rail-item {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.18s;
+      border: none;
+      background: transparent;
+    }
+
+    .rail-item:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .rail-item.active {
+      background: var(--brand-jade-soft);
+      color: var(--brand-jade);
+    }
+
+    .rail-item.active::before {
+      content: "";
+      position: absolute;
+      right: -10px;
+      width: 4px;
+      height: 20px;
+      border-radius: 4px 0 0 4px;
+      background: var(--brand-jade);
+    }
+
+    .rail-spacer { flex: 1; }
+
+    /* ================= CENTER STAGE ================= */
+    .main-stage {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Audio Recorder & Mic Warning Banner */
+    .mic-alert {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: var(--status-warn-soft);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      color: var(--status-warn);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .mic-alert.show { display: flex; }
+
+    /* Studio Recorder Strip */
+    .recorder-strip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .rec-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-record {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      background: var(--status-rec);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+      transition: all 0.2s;
+    }
+
+    .btn-record:hover { filter: brightness(1.06); }
+
+    .btn-record.recording {
+      background: var(--bg-subtle);
+      color: var(--status-rec);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      box-shadow: none;
+    }
+
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .recording .rec-dot {
+      animation: pulseRec 1.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseRec {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .waveform-box {
+      flex: 1;
+      height: 36px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-full);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    #waveCanvas {
+      width: 100%;
+      height: 24px;
+      display: block;
+    }
+
+    .session-clock {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      padding: 4px 10px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+    }
+
+    /* Active Speaker Hero Console */
+    .active-console {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .active-console.speaking {
+      border-color: var(--brand-jade-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .active-console.warn-time {
+      border-color: var(--status-warn);
+      box-shadow: 0 8px 28px rgba(217, 119, 6, 0.16);
+    }
+
+    .active-console.over-time {
+      border-color: var(--status-danger);
+      box-shadow: 0 8px 30px rgba(225, 29, 72, 0.22);
+      animation: borderPulse 1.5s infinite;
+    }
+
+    @keyframes borderPulse {
+      0%, 100% { border-color: var(--status-danger); }
+      50% { border-color: rgba(225, 29, 72, 0.35); }
+    }
+
+    .console-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .speaker-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--brand-jade-soft);
+      color: var(--brand-jade);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      border: 1px solid var(--brand-jade-border);
+    }
+
+    .speaking .hero-avatar {
+      background: var(--brand-jade);
+      color: #fff;
+    }
+
+    .speaker-status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand-jade);
+      margin-bottom: 3px;
+    }
+
+    .silence-mode .speaker-status-tag {
+      color: var(--text-muted);
+    }
+
+    .hero-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-role {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .hero-timer-cluster {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-timer {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .warn-time .hero-timer { color: var(--status-warn); }
+    .over-time .hero-timer { color: var(--status-danger); }
+
+    .limit-selector {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .limit-selector label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .limit-selector select {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .turn-progress-track {
+      height: 5px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      margin: 16px 0;
+      overflow: hidden;
+    }
+
+    .turn-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-jade), var(--brand-sprout));
+      border-radius: 99px;
+      transition: width 0.3s linear, background 0.3s;
+    }
+
+    .warn-time .turn-progress-fill { background: var(--status-warn); }
+    .over-time .turn-progress-fill { background: var(--status-danger); }
+
+    .console-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bookmark-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tag-chip:hover {
+      border-color: var(--brand-jade);
+      color: var(--brand-jade);
+      background: var(--brand-jade-soft);
+      transform: translateY(-1px);
+    }
+
+    .silence-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+
+    .silence-btn:hover {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-head h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kbd-hint {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Members Roster Grid */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+    }
+
+    .member-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      user-select: none;
+    }
+
+    .member-card:hover {
+      border-color: var(--brand-jade-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .member-card.active {
+      background: var(--brand-jade-soft);
+      border: 1.5px solid var(--brand-jade);
+      box-shadow: 0 6px 20px rgba(19, 93, 56, 0.12);
+    }
+
+    .member-card.absent {
+      opacity: 0.48;
+      background: var(--bg-subtle);
+    }
+
+    .member-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .member-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shortcut-key {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .member-card.active .shortcut-key {
+      background: var(--brand-jade);
+      color: #fff;
+      border-color: var(--brand-jade);
+    }
+
+    .member-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .member-role {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .card-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.15s;
+    }
+
+    .mini-icon-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-hairline);
+    }
+
+    .mini-icon-btn.queued {
+      background: var(--status-warn-soft);
+      color: var(--status-warn);
+      border-color: rgba(217, 119, 6, 0.3);
+      font-weight: 800;
+      width: auto;
+      padding: 0 7px;
+    }
+
+    .member-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .speak-duration {
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .speak-percent {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .share-bar {
+      height: 4px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .member-card.active .share-bar {
+      background: rgba(19, 93, 56, 0.15);
+    }
+
+    .share-bar-fill {
+      height: 100%;
+      background: var(--brand-sprout);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    /* ================= RIGHT/LEFT DOCUMENTATION PANEL ================= */
+    .doc-panel {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .panel-tabs {
+      padding: 14px 16px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+    }
+
+    .segmented-control {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      padding: 7px 8px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.18s;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--brand-jade);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .count-pill {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--brand-jade-soft);
+      color: var(--brand-jade);
+    }
+
+    .tab-pane {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-pane.active { display: flex; }
+
+    /* Resolution Composer */
+    .composer-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .composer-card textarea {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-primary);
+      resize: none;
+      height: 70px;
+      line-height: 1.5;
+    }
+
+    .composer-card textarea:focus {
+      outline: none;
+      border-color: var(--brand-jade);
+    }
+
+    .composer-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .form-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      color: var(--text-primary);
+      width: 100%;
+    }
+
+    .vote-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .vote-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 9px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .vote-box.pro { color: var(--status-ok); }
+    .vote-box.con { color: var(--status-danger); }
+    .vote-box.abs { color: var(--text-secondary); }
+
+    .vote-stepper {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .vote-stepper button {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Resolution Item */
+    .res-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .res-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .res-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+    }
+
+    .res-badge.approved { background: var(--status-ok-soft); color: var(--status-ok); }
+    .res-badge.rejected { background: var(--status-danger-soft); color: var(--status-danger); }
+    .res-badge.tied { background: var(--status-warn-soft); color: var(--status-warn); }
+
+    .timestamp-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand-jade);
+      background: var(--brand-jade-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .res-text {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .res-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-hairline);
+    }
+
+    /* Timeline Feed */
+    .timeline-filter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tl-entry {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border-right: 3px solid var(--brand-jade);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+    }
+
+    .tl-entry.bookmark {
+      background: var(--status-warn-soft);
+      border-right-color: var(--status-warn);
+    }
+
+    .tl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .tl-time {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Live Speech-to-Text Tab */
+    .stt-banner {
+      background: var(--brand-jade-soft);
+      border: 1px solid var(--brand-jade-border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .transcript-feed {
+      flex: 1;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 220px;
+    }
+
+    .speech-bubble {
+      background: var(--bg-surface);
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .speech-bubble strong {
+      color: var(--brand-jade);
+      font-size: 11.5px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 11, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .export-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .export-option {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .export-option:hover {
+      border-color: var(--brand-jade);
+      background: var(--brand-jade-soft);
+    }
+
+    .export-option strong {
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .export-option span {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .preview-textarea {
+      width: 100%;
+      height: 190px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      resize: none;
+    }
+
+    .member-manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--bg-subtle);
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: #0F172A;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      z-index: 200;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ================= OFFICIAL PRINT SHEET ================= */
+    #printSheet { display: none; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printSheet, #printSheet * { visibility: visible; }
+      #printSheet {
+        display: block !important;
+        position: absolute;
+        inset: 0;
+        background: #fff !important;
+        color: #111 !important;
+        padding: 24px 32px;
+        font-size: 13px;
+      }
+      .print-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #135D38;
+        padding-bottom: 14px;
+        margin-bottom: 20px;
+      }
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 14px 0 22px;
+      }
+      .print-table th, .print-table td {
+        border: 1px solid #CBD5E1;
+        padding: 8px 10px;
+        text-align: right;
+      }
+      .print-table th {
+        background: #F1F5F9 !important;
+        font-weight: 700;
+      }
+      .sign-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 40px;
+        text-align: center;
+      }
+      .sign-box {
+        border-top: 1px dashed #64748B;
+        padding-top: 8px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow: visible;
+      }
+      .platform-rail { display: none; }
+      .doc-panel {
+        border-right: none;
+        border-top: 1px solid var(--border-hairline);
+        height: 600px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TOP HEADER ================= -->
+  <header class="topbar">
+    <div class="brand-cluster">
+      <div class="logo-box">
+        <!-- Exact Geometric SVG of SHIPAA Logo -->
+        <svg width="38" height="42" viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="لوگوی شبکه یاریگران پیشرفت ایران">
+          <!-- Outer Dark Jade Broken Hexagon Segments -->
+          <path d="M50 2L92 26.2V39.5L50 15.3L8 39.5V26.2L50 2Z" fill="#135D38"/>
+          <path d="M6 44.5L17.5 51.2V83.5L45.5 99.7V112L6 89.2V44.5Z" fill="#135D38"/>
+          <path d="M94 44.5V89.2L54.5 112V99.7L82.5 83.5V51.2L94 44.5Z" fill="#135D38"/>
+          <!-- Inner Sprout Green Hexagon & Isometric Triangular Mesh -->
+          <g stroke="#68A828" stroke-width="2.2" stroke-linejoin="round">
+            <polygon points="50,24 78,40.2 78,72.5 50,88.7 22,72.5 22,40.2" fill="none"/>
+            <!-- Main Axes -->
+            <line x1="50" y1="24" x2="50" y2="88.7"/>
+            <line x1="22" y1="40.2" x2="78" y2="72.5"/>
+            <line x1="78" y1="40.2" x2="22" y2="72.5"/>
+            <!-- Sub-grid Horizontal & Diagonal Lattice -->
+            <line x1="36" y1="32.1" x2="64" y2="32.1"/>
+            <line x1="22" y1="56.3" x2="78" y2="56.3"/>
+            <line x1="36" y1="80.6" x2="64" y2="80.6"/>
+            <line x1="36" y1="32.1" x2="64" y2="80.6"/>
+            <line x1="64" y1="32.1" x2="36" y2="80.6"/>
+            <line x1="22" y1="56.3" x2="50" y2="24"/>
+            <line x1="78" y1="56.3" x2="50" y2="24"/>
+            <line x1="22" y1="56.3" x2="50" y2="88.7"/>
+            <line x1="78" y1="56.3" x2="50" y2="88.7"/>
+          </g>
+        </svg>
+        <div class="logo-title">
+          <strong>شبکه یاریگران پیشرفت ایران</strong>
+          <span>سامانه جامع مدیریت تشکل • ماژول شورا</span>
+        </div>
+      </div>
+
+      <div class="session-meta">
+        <input type="text" id="sessionTitle" class="session-title-input" value="جلسه هفتگی شورای مرکزی" title="برای ویرایش عنوان کلیک کنید" />
+        <span class="pill-badge" id="persianDateBadge">امروز</span>
+        <span class="pill-badge quorum-ok tabular" id="quorumBadge">۷ از ۷ حاضر • حد نصاب ✓</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" onclick="openMembersModal()" title="مدیریت اعضای شورا">
+        <span>اعضای شورا</span>
+      </button>
+      <button class="btn btn-ghost btn-icon" id="muteAlarmBtn" onclick="toggleMuteAlarm()" title="صدای زنگ اتمام وقت">
+        🔔
+      </button>
+      <button class="btn btn-ghost btn-icon" onclick="toggleTheme()" id="themeBtn" title="تغییر تم روشن/تیره">
+        🌙
+      </button>
+      <button class="btn btn-primary" onclick="openExportModal()">
+        <span>پایان و صورت‌جلسه</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN WORKSPACE ================= -->
+  <div class="app-shell">
+
+    <!-- Slim Platform Navigation Rail -->
+    <aside class="platform-rail" aria-label="ماژول‌های پلتفرم">
+      <button class="rail-item active" title="اتاق فرمان جلسه فعال (ماژول فعلی)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </button>
+      <button class="rail-item" onclick="showToast('ماژول آرشیو صورت‌جلسات در فاز بعدی پلتفرم متصل می‌شود')" title="آرشیو جلسات و مصوبات (به‌زودی)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </button>
+      <button class="rail-item" onclick="openMembersModal()" title="مدیریت اعضای شورا">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </button>
+      <div class="rail-spacer"></div>
+      <button class="rail-item" onclick="resetSessionConfirm()" title="شروع جلسه جدید (پاک‌سازی داده‌های جلسه فعلی)">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </button>
+    </aside>
+
+    <!-- Center Command Stage -->
+    <main class="main-stage">
+
+      <!-- Microphone Environment Notice -->
+      <div class="mic-alert" id="micAlert">
+        <span>⚠️ دسترسی میکروفون مسدود است (احتمالاً فایل مستقیم باز شده). برای ضبط صدا، صفحه را روی <strong>GitHub Pages</strong> یا <strong>localhost</strong> باز کنید؛ تایمرها و مصوبات همین الان هم کامل کار می‌کنند.</span>
+        <button class="btn btn-secondary" style="padding:4px 10px;font-size:11.5px" onclick="document.getElementById('micAlert').classList.remove('show')">متوجه شدم</button>
+      </div>
+
+      <!-- Studio Audio Recorder Strip -->
+      <section class="recorder-strip">
+        <div class="rec-controls">
+          <button class="btn-record" id="recordBtn" onclick="toggleRecording()">
+            <span class="rec-dot"></span>
+            <span id="recordBtnLabel">شروع ضبط صوت جلسه</span>
+          </button>
+          <button class="btn btn-secondary" id="downloadAudioBtn" onclick="downloadAudio()" style="display:none;padding:7px 12px;font-size:12px;">
+            دانلود فایل صوتی
+          </button>
+        </div>
+
+        <div class="waveform-box">
+          <canvas id="waveCanvas"></canvas>
+        </div>
+
+        <div class="session-clock tabular" id="totalSessionClock" title="زمان کل سپری‌شده جلسه">00:00:00</div>
+      </section>
+
+      <!-- Active Speaker Hero Console -->
+      <section class="active-console silence-mode" id="activeConsole">
+        <div class="console-top">
+          <div class="speaker-identity">
+            <div class="hero-avatar" id="heroAvatar">⏸</div>
+            <div>
+              <div class="speaker-status-tag" id="heroStatusTag">حالت سکوت / بحث عمومی</div>
+              <div class="hero-name" id="heroName">در انتظار انتخاب گوینده</div>
+              <div class="hero-role" id="heroRole">روی کارت هر عضو کلیک کنید یا کلید ۱ تا ۹ را بزنید</div>
+            </div>
+          </div>
+
+          <div class="hero-timer-cluster">
+            <div class="hero-timer tabular" id="heroTurnTimer">00:00</div>
+            <div class="limit-selector">
+              <label for="turnLimitSelect">سقف هر نوبت</label>
+              <select id="turnLimitSelect" onchange="updateTurnLimit()">
+                <option value="0">نامحدود</option>
+                <option value="120">۲ دقیقه</option>
+                <option value="180" selected>۳ دقیقه</option>
+                <option value="300">۵ دقیقه</option>
+                <option value="600">۱۰ دقیقه</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="turn-progress-track">
+          <div class="turn-progress-fill" id="turnProgressFill"></div>
+        </div>
+
+        <div class="console-bottom">
+          <div class="bookmark-bar">
+            <button class="tag-chip" onclick="addBookmark('نکته کلیدی', '★')">★ نکته کلیدی</button>
+            <button class="tag-chip" onclick="addBookmark('اختلاف‌نظر', '⚑')">⚑ اختلاف‌نظر</button>
+            <button class="tag-chip" onclick="addBookmark('پیشنهاد اجرایی', '💡')">💡 پیشنهاد</button>
+            <button class="tag-chip" onclick="promptCustomBookmark()">+ برچسب دلخواه</button>
+          </div>
+
+          <button class="silence-btn" onclick="setSilenceMode()">
+            <span>⏸ توقف نوبت / سکوت</span>
+            <kbd style="font-size:10px;opacity:0.65;background:var(--bg-surface);padding:1px 5px;border-radius:4px;">Space</kbd>
+          </button>
+        </div>
+      </section>
+
+      <!-- Members Roster -->
+      <section style="display:flex;flex-direction:column;gap:12px;">
+        <div class="section-head">
+          <h2>اعضای شورا و سهم صحبت</h2>
+          <span class="kbd-hint">کلیک روی کارت = شروع صحبت • دکمه ✋ = ثبت در صف نوبت</span>
+        </div>
+
+        <div class="roster-grid" id="rosterGrid"></div>
+      </section>
+
+    </main>
+
+    <!-- Documentation & Voting Panel -->
+    <aside class="doc-panel">
+      <div class="panel-tabs">
+        <div class="segmented-control">
+          <button class="seg-btn active" data-tab="resolutions" onclick="switchTab('resolutions', this)">
+            <span>مصوبات و رأی</span>
+            <span class="count-pill tabular" id="resCount">0</span>
+          </button>
+          <button class="seg-btn" data-tab="timeline" onclick="switchTab('timeline', this)">
+            <span>خط زمانی</span>
+            <span class="count-pill tabular" id="tlCount">0</span>
+          </button>
+          <button class="seg-btn" data-tab="transcript" onclick="switchTab('transcript', this)">
+            <span>متن زنده</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: Resolutions & Voting -->
+      <div class="tab-pane active" id="tab-resolutions">
+        <div class="composer-card">
+          <textarea id="resTextInput" placeholder="متن مصوبه یا پیشنهاد را اینجا بنویسید..."></textarea>
+          <div class="composer-row">
+            <select id="resOwnerSelect" class="form-input"></select>
+            <input type="text" id="resDeadlineInput" class="form-input" placeholder="مهلت اجرا (مثلاً تا پنج‌شنبه)" />
+          </div>
+          <div class="vote-inputs">
+            <div class="vote-box pro">
+              <span>موافق</span>
+              <div class="vote-stepper">
+                <button type="button" onclick="stepVote('pro', -1)">-</button>
+                <span class="tabular" id="voteProVal">0</span>
+                <button type="button" onclick="stepVote('pro', 1)">+</button>
+              </div>
+            </div>
+            <div class="vote-box con">
+              <span>مخالف</span>
+              <div class="vote-stepper">
+                <button type="button" onclick="stepVote('con', -1)">-</button>
+                <span class="tabular" id="voteConVal">0</span>
+                <button type="button" onclick="stepVote('con', 1)">+</button>
+              </div>
+            </div>
+            <div class="vote-box abs">
+              <span>ممتنع</span>
+              <div class="vote-stepper">
+                <button type="button" onclick="stepVote('abs', -1)">-</button>
+                <span class="tabular" id="voteAbsVal">0</span>
+                <button type="button" onclick="stepVote('abs', 1)">+</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%" onclick="saveResolution()">
+            ثبت مصوبه در دقیقه فعلی صوت
+          </button>
+        </div>
+
+        <div id="resolutionsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+
+      <!-- TAB 2: Timeline & Bookmarks -->
+      <div class="tab-pane" id="tab-timeline">
+        <div class="timeline-filter">
+          <span>تفکیک دقیق نوبت‌ها و برچسب‌ها</span>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-weight:600;">
+            <input type="checkbox" id="onlyBookmarksChk" onchange="renderTimeline()" />
+            فقط برچسب‌های مهم
+          </label>
+        </div>
+        <div class="timeline-list" id="timelineList"></div>
+      </div>
+
+      <!-- TAB 3: Live Speech-to-Text & Phase 2 JSON -->
+      <div class="tab-pane" id="tab-transcript">
+        <div class="stt-banner">
+          <div style="font-size:12px;line-height:1.45;">
+            <strong style="color:var(--brand-jade);display:block;">تبدیل صوت به متن زنده (فارسی)</strong>
+            <span style="color:var(--text-secondary);">گفتار را زیر نام گوینده فعال تایپ می‌کند.</span>
+          </div>
+          <button class="btn btn-primary" id="sttToggleBtn" onclick="toggleSpeechToText()" style="padding:6px 12px;font-size:12px;">
+            فعال‌سازی
+          </button>
+        </div>
+
+        <div class="transcript-feed" id="transcriptFeed">
+          <div class="empty-state">
+            با زدن دکمه «فعال‌سازی» (در مرورگر Chrome یا Edge)، صحبت‌های هر عضو به تفکیک نام او در اینجا ثبت می‌شود.
+          </div>
+        </div>
+
+        <button class="btn btn-secondary" onclick="downloadPhase2Json()" style="width:100%;font-size:12px;">
+          دانلود نقشه زمانی JSON برای پردازش هوش مصنوعی (فاز ۲)
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================= MEMBERS MODAL ================= -->
+  <div class="modal-backdrop" id="membersModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>مدیریت اعضای ثابت شورا</h3>
+        <button class="btn btn-ghost btn-icon" onclick="closeModal('membersModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;">
+          <input type="text" id="newMemberName" class="form-input" placeholder="نام و نام خانوادگی" />
+          <input type="text" id="newMemberRole" class="form-input" placeholder="سمت (مثلاً دبیر شورا)" />
+          <button class="btn btn-primary" onclick="addMember()">افزودن</button>
+        </div>
+        <div id="membersManageList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= EXPORT MODAL ================= -->
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal-card" style="max-width:620px;">
+      <div class="modal-header">
+        <h3>خروجی و صورت‌جلسه نهایی شیپا</h3>
+        <button class="btn btn-ghost btn-icon" onclick="closeModal('exportModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="export-grid">
+          <button class="export-option" onclick="copyTelegramMinutes()">
+            <strong>📋 کپی متن برای تلگرام / ایتا</strong>
+            <span>خلاصه شیک شامل حاضرین، مصوبات و آمار</span>
+          </button>
+          <button class="export-option" onclick="printOfficialMinutes()">
+            <strong>🖨️ چاپ / ذخیره PDF رسمی</strong>
+            <span>صورت‌جلسه با سربرگ شیپا و جدول امضا</span>
+          </button>
+          <button class="export-option" onclick="downloadAudio()">
+            <strong>🎙️ دانلود فایل صوتی جلسه</strong>
+            <span>فایل کامل صوت ضبط‌شده جلسه</span>
+          </button>
+          <button class="export-option" onclick="downloadPhase2Json()">
+            <strong>🧩 دانلود فایل JSON فاز ۲</strong>
+            <span>تایم‌کد دقیق گویندگان برای تبدیل به متن</span>
+          </button>
+        </div>
+
+        <div>
+          <label style="font-size:12px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:6px;">پیش‌نمایش متن صورت‌جلسه:</label>
+          <textarea id="minutesPreviewText" class="preview-textarea" readonly></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Print Layout -->
+  <div id="printSheet"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ================= STATE & DEFAULT DATA ================= */
+    const DEFAULT_MEMBERS = [
+      { id: 'm1', name: 'دکتر محسن حاجی‌پور', role: 'دبیر شورا', present: true, speakMs: 0, queued: 0 },
+      { id: 'm2', name: 'مهندس امیرحسین رضایی', role: 'نایب‌رئیس', present: true, speakMs: 0, queued: 0 },
+      { id: 'm3', name: 'سرکار خانم زهرا کریمی', role: 'مسئول برنامه‌ریزی', present: true, speakMs: 0, queued: 0 },
+      { id: 'm4', name: 'سید علی موسوی', role: 'مسئول اجرایی', present: true, speakMs: 0, queued: 0 },
+      { id: 'm5', name: 'مهدی کاظمی', role: 'بازرس شورا', present: true, speakMs: 0, queued: 0 },
+      { id: 'm6', name: 'فاطمه نوری', role: 'کارشناس محتوا', present: true, speakMs: 0, queued: 0 }
+    ];
+
+    let state = {
+      title: 'جلسه هفتگی شورای مرکزی',
+      theme: 'light',
+      turnLimitSec: 180,
+      alarmMuted: false,
+      members: JSON.parse(JSON.stringify(DEFAULT_MEMBERS)),
+      activeSpeakerId: null,
+      turnStartTimestamp: null,
+      turnElapsedMs: 0,
+      alarmTriggeredForTurn: false,
+      sessionStartTimestamp: null,
+      sessionAccumulatedMs: 0,
+      isSessionRunning: false,
+      timeline: [],
+      resolutions: [],
+      transcripts: [],
+      queueCounter: 0
+    };
+
+    let votes = { pro: 0, con: 0, abs: 0 };
+
+    // Audio Recording & Visualizer Variables
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recordedAudioBlob = null;
+    let isRecording = false;
+    let audioCtx = null;
+    let analyser = null;
+    let visualizerAnimId = null;
+
+    // Speech Recognition Variables
+    let recognition = null;
+    let isSttActive = false;
+
+    /* ================= INITIALIZATION ================= */
+    function init() {
+      loadFromStorage();
+      applyTheme(state.theme);
+      document.getElementById('sessionTitle').value = state.title;
+      document.getElementById('turnLimitSelect').value = String(state.turnLimitSec);
+      document.getElementById('muteAlarmBtn').textContent = state.alarmMuted ? '🔕' : '🔔';
+
+      // Set Persian Date
+      try {
+        const persianDate = new Intl.DateTimeFormat('fa-IR', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        }).format(new Date());
+        document.getElementById('persianDateBadge').textContent = persianDate;
+      } catch (e) {
+        document.getElementById('persianDateBadge').textContent = 'جلسه شورا';
+      }
+
+      document.getElementById('sessionTitle').addEventListener('input', (e) => {
+        state.title = e.target.value;
+        saveToStorage();
+      });
+
+      renderAll();
+      initIdleWaveform();
+      setInterval(tickTimers, 200);
+    }
+
+    function saveToStorage() {
+      const serializable = {
+        ...state,
+        // Pause active turn timestamps safely on reload
+        activeSpeakerId: null,
+        turnStartTimestamp: null,
+        turnElapsedMs: 0,
+        isSessionRunning: false,
+        sessionStartTimestamp: null
+      };
+      localStorage.setItem('shipa_council_v2', JSON.stringify(serializable));
+    }
+
+    function loadFromStorage() {
+      const raw = localStorage.getItem('shipa_council_v2');
+      if (!raw) return;
+      try {
+        const saved = JSON.parse(raw);
+        state = { ...state, ...saved };
+      } catch (e) {}
+    }
+
+    function resetSessionConfirm() {
+      if (!confirm('آیا از شروع جلسه جدید مطمئن هستید؟ تایمرها، خط زمانی و مصوبات فعلی پاک می‌شوند (لیست اعضای شورا حفظ می‌شود).')) return;
+      if (isRecording) stopRecording();
+      state.activeSpeakerId = null;
+      state.turnStartTimestamp = null;
+      state.turnElapsedMs = 0;
+      state.sessionStartTimestamp = null;
+      state.sessionAccumulatedMs = 0;
+      state.isSessionRunning = false;
+      state.timeline = [];
+      state.resolutions = [];
+      state.transcripts = [];
+      state.queueCounter = 0;
+      state.members.forEach(m => { m.speakMs = 0; m.queued = 0; });
+      recordedAudioBlob = null;
+      document.getElementById('downloadAudioBtn').style.display = 'none';
+      saveToStorage();
+      renderAll();
+      showToast('جلسه جدید آماده شروع است');
+    }
+
+    /* ================= TIMERS & TURN MANAGEMENT ================= */
+    function getSessionElapsedMs() {
+      if (!state.isSessionRunning || !state.sessionStartTimestamp) return state.sessionAccumulatedMs;
+      return state.sessionAccumulatedMs + (Date.now() - state.sessionStartTimestamp);
+    }
+
+    function ensureSessionClockRunning() {
+      if (!state.isSessionRunning) {
+        state.isSessionRunning = true;
+        state.sessionStartTimestamp = Date.now();
+      }
+    }
+
+    function selectSpeaker(memberId) {
+      const member = state.members.find(m => m.id === memberId);
+      if (!member) return;
+      if (!member.present) {
+        showToast(`${member.name} در وضعیت غایب است`);
+        return;
+      }
+
+      if (state.activeSpeakerId === memberId) {
+        // Clicking active speaker again toggles silence mode
+        setSilenceMode();
+        return;
+      }
+
+      ensureSessionClockRunning();
+      finalizeCurrentTurn();
+
+      // Clear queue status if they were queued
+      member.queued = 0;
+
+      state.activeSpeakerId = memberId;
+      state.turnStartTimestamp = Date.now();
+      state.turnElapsedMs = 0;
+      state.alarmTriggeredForTurn = false;
+      state.currentTurnSessionStart = getSessionElapsedMs();
+
+      renderAll();
+    }
+
+    function setSilenceMode() {
+      if (!state.activeSpeakerId) return;
+      finalizeCurrentTurn();
+      state.activeSpeakerId = null;
+      state.turnStartTimestamp = null;
+      state.turnElapsedMs = 0;
+      renderAll();
+    }
+
+    function finalizeCurrentTurn() {
+      if (!state.activeSpeakerId || !state.turnStartTimestamp) return;
+      const elapsed = Date.now() - state.turnStartTimestamp;
+      const speaker = state.members.find(m => m.id === state.activeSpeakerId);
+      if (speaker && elapsed >= 1000) {
+        speaker.speakMs += elapsed;
+        const endSessionMs = getSessionElapsedMs();
+        const startSessionMs = Math.max(0, endSessionMs - elapsed);
+        state.timeline.unshift({
+          id: 'tl_' + Date.now(),
+          type: 'turn',
+          speakerId: speaker.id,
+          speakerName: speaker.name,
+          startSec: Math.floor(startSessionMs / 1000),
+          endSec: Math.floor(endSessionMs / 1000),
+          durationSec: Math.round(elapsed / 1000)
+        });
+      }
+      saveToStorage();
+    }
+
+    function tickTimers() {
+      const totalMs = getSessionElapsedMs();
+      document.getElementById('totalSessionClock').textContent = formatHMS(Math.floor(totalMs / 1000));
+
+      if (!state.activeSpeakerId || !state.turnStartTimestamp) return;
+
+      const currentTurnMs = Date.now() - state.turnStartTimestamp;
+      state.turnElapsedMs = currentTurnMs;
+      const turnSec = Math.floor(currentTurnMs / 1000);
+      document.getElementById('heroTurnTimer').textContent = formatMS(turnSec);
+
+      // Update live speaker card duration
+      const activeMember = state.members.find(m => m.id === state.activeSpeakerId);
+      if (activeMember) {
+        const liveCardEl = document.getElementById('dur_' + activeMember.id);
+        if (liveCardEl) {
+          liveCardEl.textContent = formatMS(Math.floor((activeMember.speakMs + currentTurnMs) / 1000));
+        }
+      }
+
+      // Check Turn Limit & Visual/Audio Alerts
+      const consoleEl = document.getElementById('activeConsole');
+      const fillEl = document.getElementById('turnProgressFill');
+      const limit = Number(state.turnLimitSec);
+
+      if (limit > 0) {
+        const pct = Math.min(100, (turnSec / limit) * 100);
+        fillEl.style.width = pct + '%';
+
+        const remaining = limit - turnSec;
+        if (remaining <= 0) {
+          consoleEl.classList.remove('warn-time');
+          consoleEl.classList.add('over-time');
+          if (!state.alarmTriggeredForTurn) {
+            state.alarmTriggeredForTurn = true;
+            playGentleChime();
+            showToast(`⏰ سقف زمان صحبت ${activeMember ? activeMember.name : ''} به پایان رسید`);
+          }
+        } else if (remaining <= 30) {
+          consoleEl.classList.add('warn-time');
+          consoleEl.classList.remove('over-time');
+        } else {
+          consoleEl.classList.remove('warn-time', 'over-time');
+        }
+      } else {
+        fillEl.style.width = '100%';
+        consoleEl.classList.remove('warn-time', 'over-time');
+      }
+    }
+
+    function updateTurnLimit() {
+      state.turnLimitSec = Number(document.getElementById('turnLimitSelect').value);
+      state.alarmTriggeredForTurn = false;
+      saveToStorage();
+      tickTimers();
+    }
+
+    function toggleMuteAlarm() {
+      state.alarmMuted = !state.alarmMuted;
+      document.getElementById('muteAlarmBtn').textContent = state.alarmMuted ? '🔕' : '🔔';
+      saveToStorage();
+      showToast(state.alarmMuted ? 'زنگ هشدار زمان بی‌صدا شد' : 'زنگ هشدار زمان فعال شد');
+    }
+
+    function playGentleChime() {
+      if (state.alarmMuted) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        [523.25, 659.25].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.18 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.18 + 0.7);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.18);
+          osc.stop(now + idx * 0.18 + 0.75);
+        });
+      } catch (e) {}
+    }
+
+    /* ================= AUDIO RECORDING & WAVEFORM ================= */
+    async function toggleRecording() {
+      if (isRecording) {
+        stopRecording();
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        ensureSessionClockRunning();
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          recordedAudioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+          document.getElementById('downloadAudioBtn').style.display = 'inline-flex';
+          stream.getTracks().forEach(t => t.stop());
+        };
+
+        mediaRecorder.start(1000);
+        isRecording = true;
+
+        const btn = document.getElementById('recordBtn');
+        btn.classList.add('recording');
+        document.getElementById('recordBtnLabel').textContent = 'در حال ضبط... (توقف)';
+        document.getElementById('micAlert').classList.remove('show');
+
+        startLiveWaveform(stream);
+        showToast('ضبط صوت جلسه آغاز شد');
+      } catch (err) {
+        document.getElementById('micAlert').classList.add('show');
+        showToast('دسترسی به میکروفون برقرار نشد');
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+      isRecording = false;
+      const btn = document.getElementById('recordBtn');
+      btn.classList.remove('recording');
+      document.getElementById('recordBtnLabel').textContent = 'ضبط مجدد صوت';
+      if (visualizerAnimId) cancelAnimationFrame(visualizerAnimId);
+      initIdleWaveform();
+      showToast('فایل صوتی جلسه آماده دانلود است');
+    }
+
+    function startLiveWaveform(stream) {
+      const canvas = document.getElementById('waveCanvas');
+      const ctx = canvas.getContext('2d');
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const source = audioCtx.createMediaStreamSource(stream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      source.connect(analyser);
+
+      const bufferLength = analyser.frequencyBinCount;
+      const dataArray = new Uint8Array(bufferLength);
+
+      function draw() {
+        visualizerAnimId = requestAnimationFrame(draw);
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        analyser.getByteFrequencyData(dataArray);
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const bars = 42;
+        const step = Math.floor(bufferLength / bars);
+        const barWidth = (canvas.width / bars) - 3;
+
+        for (let i = 0; i < bars; i++) {
+          const val = dataArray[i * step] || 4;
+          const barHeight = Math.max(3, (val / 255) * (canvas.height - 4));
+          const x = i * (barWidth + 3);
+          const y = (canvas.height - barHeight) / 2;
+          ctx.fillStyle = val > 140 ? '#68A828' : '#135D38';
+          ctx.beginPath();
+          ctx.roundRect(x, y, barWidth, barHeight, 3);
+          ctx.fill();
+        }
+      }
+      draw();
+    }
+
+    function initIdleWaveform() {
+      const canvas = document.getElementById('waveCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth || 260;
+      canvas.height = canvas.offsetHeight || 24;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const bars = 42;
+      const barWidth = (canvas.width / bars) - 3;
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
+      for (let i = 0; i < bars; i++) {
+        const x = i * (barWidth + 3);
+        ctx.beginPath();
+        ctx.roundRect(x, (canvas.height - 3) / 2, barWidth, 3, 2);
+        ctx.fill();
+      }
+    }
+
+    function downloadAudio() {
+      if (!recordedAudioBlob) {
+        showToast('هنوز فایل صوتی ضبط نشده است');
+        return;
+      }
+      const url = URL.createObjectURL(recordedAudioBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SHIPAA-Session-${new Date().toISOString().slice(0,10)}.webm`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* ================= BOOKMARKS & RESOLUTIONS ================= */
+    function addBookmark(label, icon = '★') {
+      ensureSessionClockRunning();
+      const sec = Math.floor(getSessionElapsedMs() / 1000);
+      const activeSpeaker = state.members.find(m => m.id === state.activeSpeakerId);
+      state.timeline.unshift({
+        id: 'bm_' + Date.now(),
+        type: 'bookmark',
+        icon,
+        label,
+        speakerName: activeSpeaker ? activeSpeaker.name : 'بحث عمومی',
+        atSec: sec
+      });
+      saveToStorage();
+      renderTimeline();
+      showToast(`${icon} برچسب «${label}» در دقیقه ${formatMS(sec)} ثبت شد`);
+    }
+
+    function promptCustomBookmark() {
+      const text = prompt('عنوان برچسب یا نکته کلیدی در این لحظه:');
+      if (text && text.trim()) {
+        addBookmark(text.trim(), '📌');
+      }
+    }
+
+    function stepVote(type, delta) {
+      votes[type] = Math.max(0, votes[type] + delta);
+      document.getElementById('voteProVal').textContent = votes.pro;
+      document.getElementById('voteConVal').textContent = votes.con;
+      document.getElementById('voteAbsVal').textContent = votes.abs;
+    }
+
+    function saveResolution() {
+      const textEl = document.getElementById('resTextInput');
+      const text = textEl.value.trim();
+      if (!text) {
+        showToast('لطفاً متن مصوبه را وارد کنید');
+        return;
+      }
+
+      ensureSessionClockRunning();
+      const atSec = Math.floor(getSessionElapsedMs() / 1000);
+      const ownerId = document.getElementById('resOwnerSelect').value;
+      const owner = state.members.find(m => m.id === ownerId);
+      const deadline = document.getElementById('resDeadlineInput').value.trim() || 'جلسه آینده';
+
+      let status = 'tied';
+      let statusLabel = 'مساوی / مسکوت';
+      if (votes.pro > votes.con) {
+        status = 'approved';
+        statusLabel = 'تصویب شد ✓';
+      } else if (votes.con > votes.pro) {
+        status = 'rejected';
+        statusLabel = 'رد شد ✕';
+      }
+
+      const resObj = {
+        id: 'res_' + Date.now(),
+        text,
+        ownerName: owner ? owner.name : 'دبیرخانه شورا',
+        deadline,
+        votes: { ...votes },
+        status,
+        statusLabel,
+        atSec
+      };
+
+      state.resolutions.unshift(resObj);
+      state.timeline.unshift({
+        id: 'tl_res_' + Date.now(),
+        type: 'bookmark',
+        icon: '⚖️',
+        label: `مصوبه (${statusLabel}): ${text.slice(0, 45)}${text.length > 45 ? '...' : ''}`,
+        speakerName: resObj.ownerName,
+        atSec
+      });
+
+      // Reset form
+      textEl.value = '';
+      document.getElementById('resDeadlineInput').value = '';
+      votes = { pro: 0, con: 0, abs: 0 };
+      stepVote('pro', 0);
+
+      saveToStorage();
+      renderResolutions();
+      renderTimeline();
+      showToast('مصوبه با موفقیت ثبت شد');
+    }
+
+    function deleteResolution(id) {
+      state.resolutions = state.resolutions.filter(r => r.id !== id);
+      saveToStorage();
+      renderResolutions();
+    }
+
+    /* ================= SPEECH TO TEXT (LIVE) ================= */
+    function toggleSpeechToText() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('مرورگر شما از تبدیل گفتار زنده پشتیبانی نمی‌کند (از Chrome استفاده کنید)');
+        return;
+      }
+
+      if (isSttActive) {
+        isSttActive = false;
+        if (recognition) recognition.stop();
+        document.getElementById('sttToggleBtn').textContent = 'فعال‌سازی';
+        showToast('تبدیل گفتار زنده متوقف شد');
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = 'fa-IR';
+      recognition.continuous = true;
+      recognition.interimResults = false;
+
+      recognition.onresult = (event) => {
+        const last = event.results[event.results.length - 1];
+        if (last.isFinal) {
+          const text = last[0].transcript.trim();
+          if (!text) return;
+          const speaker = state.members.find(m => m.id === state.activeSpeakerId);
+          state.transcripts.push({
+            speakerName: speaker ? speaker.name : 'بحث عمومی',
+            atSec: Math.floor(getSessionElapsedMs() / 1000),
+            text
+          });
+          saveToStorage();
+          renderTranscript();
+        }
+      };
+
+      recognition.onerror = () => {
+        if (isSttActive) {
+          try { recognition.start(); } catch (e) {}
+        }
+      };
+
+      recognition.onend = () => {
+        if (isSttActive) {
+          try { recognition.start(); } catch (e) {}
+        }
+      };
+
+      recognition.start();
+      isSttActive = true;
+      document.getElementById('sttToggleBtn').textContent = 'در حال شنیدن...';
+      showToast('تبدیل گفتار فارسی فعال شد');
+    }
+
+    /* ================= RENDERING ================= */
+    function renderAll() {
+      renderHeroConsole();
+      renderRoster();
+      renderOwnerSelect();
+      renderResolutions();
+      renderTimeline();
+      renderTranscript();
+      updateQuorumBadge();
+    }
+
+    function renderHeroConsole() {
+      const consoleEl = document.getElementById('activeConsole');
+      const speaker = state.members.find(m => m.id === state.activeSpeakerId);
+
+      if (!speaker) {
+        consoleEl.className = 'active-console silence-mode';
+        document.getElementById('heroAvatar').textContent = '⏸';
+        document.getElementById('heroStatusTag').textContent = 'حالت سکوت / بحث عمومی';
+        document.getElementById('heroName').textContent = 'در انتظار انتخاب گوینده';
+        document.getElementById('heroRole').textContent = 'روی کارت هر عضو کلیک کنید یا کلید ۱ تا ۹ را بزنید';
+        document.getElementById('heroTurnTimer').textContent = '00:00';
+        document.getElementById('turnProgressFill').style.width = '0%';
+        return;
+      }
+
+      consoleEl.className = 'active-console speaking';
+      document.getElementById('heroAvatar').textContent = getInitials(speaker.name);
+      document.getElementById('heroStatusTag').textContent = '● در حال صحبت';
+      document.getElementById('heroName').textContent = speaker.name;
+      document.getElementById('heroRole').textContent = speaker.role;
+    }
+
+    function renderRoster() {
+      const grid = document.getElementById('rosterGrid');
+      const totalSpeakAll = state.members.reduce((sum, m) => sum + m.speakMs, 0) + (state.activeSpeakerId ? state.turnElapsedMs : 0);
+
+      grid.innerHTML = state.members.map((m, idx) => {
+        const isActive = m.id === state.activeSpeakerId;
+        const totalMemberMs = m.speakMs + (isActive ? state.turnElapsedMs : 0);
+        const pct = totalSpeakAll > 0 ? Math.round((totalMemberMs / totalSpeakAll) * 100) : 0;
+        const shortcut = idx < 9 ? idx + 1 : '•';
+
+        return `
+          <div class="member-card ${isActive ? 'active' : ''} ${!m.present ? 'absent' : ''}" onclick="selectSpeaker('${m.id}')">
+            <div class="member-top">
+              <div class="member-info">
+                <span class="shortcut-key tabular">${shortcut}</span>
+                <div>
+                  <div class="member-name">${m.name}</div>
+                  <div class="member-role">${m.role}</div>
+                </div>
+              </div>
+              <div class="card-tools" onclick="event.stopPropagation()">
+                <button class="mini-icon-btn ${m.queued ? 'queued' : ''}" onclick="toggleQueue('${m.id}')" title="ثبت در صف نوبت صحبت">
+                  ${m.queued ? `✋ #${m.queued}` : '✋'}
+                </button>
+                <button class="mini-icon-btn" onclick="togglePresence('${m.id}')" title="${m.present ? 'علامت زدن به عنوان غایب' : 'علامت زدن به عنوان حاضر'}">
+                  ${m.present ? '✓' : '✕'}
+                </button>
+              </div>
+            </div>
+
+            <div class="member-stats">
+              <div class="stats-row tabular">
+                <span class="speak-duration" id="dur_${m.id}">${formatMS(Math.floor(totalMemberMs / 1000))}</span>
+                <span class="speak-percent">${pct}% سهم بحث</span>
+              </div>
+              <div class="share-bar">
+                <div class="share-bar-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleQueue(memberId) {
+      const m = state.members.find(x => x.id === memberId);
+      if (!m || !m.present) return;
+      if (m.queued > 0) {
+        m.queued = 0;
+      } else {
+        state.queueCounter++;
+        m.queued = state.queueCounter;
+        showToast(`${m.name} در صف نوبت صحبت قرار گرفت`);
+      }
+      saveToStorage();
+      renderRoster();
+    }
+
+    function togglePresence(memberId) {
+      const m = state.members.find(x => x.id === memberId);
+      if (!m) return;
+      if (state.activeSpeakerId === memberId) setSilenceMode();
+      m.present = !m.present;
+      if (!m.present) m.queued = 0;
+      saveToStorage();
+      renderRoster();
+      updateQuorumBadge();
+    }
+
+    function updateQuorumBadge() {
+      const total = state.members.length;
+      const present = state.members.filter(m => m.present).length;
+      const hasQuorum = present > total / 2;
+      const badge = document.getElementById('quorumBadge');
+      badge.className = `pill-badge tabular ${hasQuorum ? 'quorum-ok' : 'quorum-low'}`;
+      badge.textContent = `${present} از ${total} حاضر • ${hasQuorum ? 'حد نصاب ✓' : 'نبود حد نصاب !'}`;
+    }
+
+    function renderOwnerSelect() {
+      const sel = document.getElementById('resOwnerSelect');
+      sel.innerHTML = `<option value="">مسئول اجرا: دبیرخانه</option>` +
+        state.members.filter(m => m.present).map(m => `<option value="${m.id}">مسئول: ${m.name}</option>`).join('');
+    }
+
+    function renderResolutions() {
+      document.getElementById('resCount').textContent = state.resolutions.length;
+      const list = document.getElementById('resolutionsList');
+      if (state.resolutions.length === 0) {
+        list.innerHTML = `<div class="empty-state">هنوز مصوبه‌ای ثبت نشده است.<br>متن مصوبه و آرا را در کادر بالا ثبت کنید.</div>`;
+        return;
+      }
+
+      list.innerHTML = state.resolutions.map((r, i) => `
+        <div class="res-item">
+          <div class="res-header">
+            <span class="res-badge ${r.status}">مصوبه ${state.resolutions.length - i} • ${r.statusLabel}</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="timestamp-tag tabular">@ ${formatMS(r.atSec)}</span>
+              <button class="mini-icon-btn" onclick="deleteResolution('${r.id}')" title="حذف">✕</button>
+            </div>
+          </div>
+          <div class="res-text">${escapeHtml(r.text)}</div>
+          <div class="res-footer tabular">
+            <span>مسئول: <strong>${r.ownerName}</strong> (${r.deadline})</span>
+            <span>موافق: ${r.votes.pro} | مخالف: ${r.votes.con} | ممتنع: ${r.votes.abs}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTimeline() {
+      document.getElementById('tlCount').textContent = state.timeline.length;
+      const onlyBm = document.getElementById('onlyBookmarksChk').checked;
+      const items = onlyBm ? state.timeline.filter(x => x.type === 'bookmark') : state.timeline;
+      const list = document.getElementById('timelineList');
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="empty-state">با انتخاب گوینده یا زدن دکمه‌های برچسب، تاریخچه دقیق زمان‌بندی جلسه اینجا شکل می‌گیرد.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(item => {
+        if (item.type === 'bookmark') {
+          return `
+            <div class="tl-entry bookmark">
+              <div class="tl-top">
+                <span>${item.icon} ${escapeHtml(item.label)}</span>
+                <span class="tl-time tabular">@ ${formatMS(item.atSec)}</span>
+              </div>
+              <span style="font-size:11.5px;color:var(--text-secondary);">حین صحبت: ${item.speakerName}</span>
+            </div>
+          `;
+        }
+        return `
+          <div class="tl-entry">
+            <div class="tl-top">
+              <span>🎙️ ${item.speakerName}</span>
+              <span class="tl-time tabular">${formatMS(item.startSec)} تا ${formatMS(item.endSec)} (${item.durationSec} ثانیه)</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTranscript() {
+      const feed = document.getElementById('transcriptFeed');
+      if (state.transcripts.length === 0) return;
+      feed.innerHTML = state.transcripts.map(t => `
+        <div class="speech-bubble">
+          <strong class="tabular">${t.speakerName} • ${formatMS(t.atSec)}</strong>
+          <span>${escapeHtml(t.text)}</span>
+        </div>
+      `).join('');
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    /* ================= MODALS & EXPORTS ================= */
+    function openMembersModal() {
+      renderMembersManageList();
+      document.getElementById('membersModal').classList.add('open');
+    }
+
+    function renderMembersManageList() {
+      const list = document.getElementById('membersManageList');
+      list.innerHTML = state.members.map(m => `
+        <div class="member-manage-row">
+          <div>
+            <strong>${m.name}</strong>
+            <span style="color:var(--text-secondary);font-size:12px;margin-right:6px;">(${m.role})</span>
+          </div>
+          <button class="btn btn-ghost" style="padding:4px 8px;color:var(--status-danger);font-size:12px;" onclick="removeMember('${m.id}')">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function addMember() {
+      const nameEl = document.getElementById('newMemberName');
+      const roleEl = document.getElementById('newMemberRole');
+      const name = nameEl.value.trim();
+      if (!name) return;
+      state.members.push({
+        id: 'm_' + Date.now(),
+        name,
+        role: roleEl.value.trim() || 'عضو شورا',
+        present: true,
+        speakMs: 0,
+        queued: 0
+      });
+      nameEl.value = '';
+      roleEl.value = '';
+      saveToStorage();
+      renderMembersManageList();
+      renderAll();
+    }
+
+    function removeMember(id) {
+      if (state.members.length <= 1) return;
+      if (state.activeSpeakerId === id) setSilenceMode();
+      state.members = state.members.filter(m => m.id !== id);
+      saveToStorage();
+      renderMembersManageList();
+      renderAll();
+    }
+
+    function openExportModal() {
+      if (state.activeSpeakerId) finalizeCurrentTurn();
+      document.getElementById('minutesPreviewText').value = generateFormattedMinutes();
+      document.getElementById('exportModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function generateFormattedMinutes() {
+      const dateStr = document.getElementById('persianDateBadge').textContent;
+      const presentNames = state.members.filter(m => m.present).map(m => m.name).join('، ');
+      const absentNames = state.members.filter(m => !m.present).map(m => m.name).join('، ') || 'ندارد';
+
+      let text = `🟢 شبکه یاریگران پیشرفت ایران (شیپا)\n`;
+      text += `📋 صورت‌جلسه: ${state.title}\n`;
+      text += `📅 تاریخ: ${dateStr} | ⏱ مدت جلسه: ${formatHMS(Math.floor(getSessionElapsedMs() / 1000))}\n\n`;
+      text += `👥 حاضرین: ${presentNames}\n`;
+      text += `🚫 غایبین: ${absentNames}\n\n`;
+
+      text += `⚖️ مصوبات جلسه:\n`;
+      if (state.resolutions.length === 0) {
+        text += `- مصوبه‌ای ثبت نشده است.\n`;
+      } else {
+        [...state.resolutions].reverse().forEach((r, idx) => {
+          text += `${idx + 1}. ${r.text}\n   └ وضعیت: ${r.statusLabel} (موافق: ${r.votes.pro} / مخالف: ${r.votes.con} / ممتنع: ${r.votes.abs}) | مسئول: ${r.ownerName} | مهلت: ${r.deadline} [@ ${formatMS(r.atSec)}]\n`;
+        });
+      }
+
+      text += `\n📊 آمار مشارکت اعضای حاضر:\n`;
+      state.members.filter(m => m.present).forEach(m => {
+        text += `- ${m.name}: ${formatMS(Math.floor(m.speakMs / 1000))}\n`;
+      });
+
+      return text;
+    }
+
+    function copyTelegramMinutes() {
+      const txt = generateFormattedMinutes();
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast('متن صورت‌جلسه در حافظه کپی شد');
+      });
+    }
+
+    function downloadPhase2Json() {
+      const payload = {
+        organization: 'شبکه یاریگران پیشرفت ایران (شیپا)',
+        sessionTitle: state.title,
+        exportedAt: new Date().toISOString(),
+        totalDurationSec: Math.floor(getSessionElapsedMs() / 1000),
+        members: state.members,
+        timeline: [...state.timeline].reverse(),
+        resolutions: [...state.resolutions].reverse(),
+        liveTranscripts: state.transcripts
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SHIPAA-Timeline-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function printOfficialMinutes() {
+      const dateStr = document.getElementById('persianDateBadge').textContent;
+      const presentMembers = state.members.filter(m => m.present);
+      const absentNames = state.members.filter(m => !m.present).map(m => m.name).join('، ') || '—';
+
+      const resRows = [...state.resolutions].reverse().map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${escapeHtml(r.text)}</td>
+          <td>${r.ownerName}</td>
+          <td>${r.deadline}</td>
+          <td>${r.statusLabel} (${r.votes.pro} موافق / ${r.votes.con} مخالف)</td>
+        </tr>
+      `).join('') || `<tr><td colspan="5" style="text-align:center">مصوبه‌ای ثبت نشده است</td></tr>`;
+
+      const memberRows = presentMembers.map((m, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${m.name}</td>
+          <td>${m.role}</td>
+          <td>${formatMS(Math.floor(m.speakMs / 1000))}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('printSheet').innerHTML = `
+        <div class="print-header">
+          <div>
+            <h2 style="color:#135D38;margin-bottom:4px;">شبکه یاریگران پیشرفت ایران (شیپا)</h2>
+            <div>صورت‌جلسه رسمی: <strong>${escapeHtml(state.title)}</strong></div>
+          </div>
+          <div style="text-align:left;font-size:12px;">
+            <div>تاریخ: ${dateStr}</div>
+            <div>مدت جلسه: ${formatHMS(Math.floor(getSessionElapsedMs() / 1000))}</div>
+          </div>
+        </div>
+
+        <p style="margin-bottom:12px;"><strong>غایبین جلسه:</strong> ${absentNames}</p>
+
+        <h4>۱. جدول حاضرین و زمان مشارکت</h4>
+        <table class="print-table">
+          <thead><tr><th>ردیف</th><th>نام و نام خانوادگی</th><th>سمت</th><th>زمان صحبت</th></tr></thead>
+          <tbody>${memberRows}</tbody>
+        </table>
+
+        <h4>۲. مصوبات و نتایج رأی‌گیری</h4>
+        <table class="print-table">
+          <thead><tr><th>ردیف</th><th>شرح مصوبه</th><th>مسئول اجرا</th><th>مهلت</th><th>نتیجه آرا</th></tr></thead>
+          <tbody>${resRows}</tbody>
+        </table>
+
+        <div class="sign-grid">
+          <div class="sign-box">امضای دبیر جلسه</div>
+          <div class="sign-box">امضای رئیس / نایب‌رئیس شورا</div>
+          <div class="sign-box">امضای بازرس</div>
+        </div>
+      `;
+
+      closeModal('exportModal');
+      setTimeout(() => window.print(), 200);
+    }
+
+    /* ================= TABS, THEME & SHORTCUTS ================= */
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tabName).classList.add('active');
+    }
+
+    function toggleTheme() {
+      const next = state.theme === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      state.theme = next;
+      saveToStorage();
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeBtn').textContent = theme === 'light' ? '🌙' : '☀️';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        setSilenceMode();
+      } else if (e.key >= '1' && e.key <= '9') {
+        const index = parseInt(e.key, 10) - 1;
+        if (state.members[index]) {
+          selectSpeaker(state.members[index].id);
+        }
+      }
+    });
+
+    /* ================= HELPERS ================= */
+    function formatMS(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function formatHMS(totalSec) {
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function getInitials(name) {
+      const clean = name.replace(/^(دکتر|مهندس|سرکار خانم|آقای|سید)\s+/g, '').trim();
+      const parts = clean.split(' ');
+      if (parts.length >= 2) return parts[0][0] + '‌' + parts[parts.length - 1][0];
+      return clean.slice(0, 2);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
